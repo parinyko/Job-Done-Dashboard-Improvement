@@ -305,7 +305,7 @@ main,section,.panel,.dwdm-panel,.repair-layout>div,.split>section,.dwdm-charts>s
       <div class="key">
         <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;padding:5px"><input type="checkbox" class="dwdm-priority-toggle" value="Critical" checked><i class="swatch" style="background:var(--critical)"></i>Critical</label>
         <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;padding:5px"><input type="checkbox" class="dwdm-priority-toggle" value="Major" checked><i class="swatch" style="background:var(--major)"></i>Major</label>
-        <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;padding:5px"><input type="checkbox" class="dwdm-priority-toggle" value="Minor" checked><i class="swatch" style="background:var(--minor)"></i>Minor</label>
+        <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;padding:5px"><input type="checkbox" class="dwdm-priority-toggle" value="Minor" checked><i class="swatch" style="background:#79B9ED"></i>Minor</label>
       </div>
       <div id="dwdm-priority-chart" class="matrix-wrap" tabindex="0" aria-label="กราฟเส้นจำนวนงานตาม Priority"></div>
       <p id="dwdm-priority-detail" class="detail muted" aria-live="polite"></p>
@@ -438,7 +438,7 @@ main,section,.panel,.dwdm-panel,.repair-layout>div,.split>section,.dwdm-charts>s
   </section>
     <section class="panel ana-panel">
       <h3>สัดส่วนงานตาม Subsystem</h3>
-      <div id="ana-bars"></div>
+      <p class="hint" id="ana-system-total"></p><div class="nw-grid"><div class="nw-card"><h4>จำนวนงานตาม Subsystem</h4><div id="ana-bars"></div></div><div class="nw-card"><h4>% ของ Subsystem</h4><div class="nw-donut" id="ana-system-pie" role="img" aria-label="สัดส่วนงานตาม Subsystem"></div><div class="nw-legend" id="ana-system-legend"></div></div></div>
     </section>
   <section class="panel ana-panel">
     <h3>สาเหตุที่ Not Waive</h3>
@@ -2112,7 +2112,7 @@ readDashboardData(byId('seed')).then(data => {
     if (!shown.length) { get('dwdm-priority-chart').textContent = 'เลือก Priority อย่างน้อย 1 รายการ'; get('dwdm-priority-detail').textContent = ''; return; }
     const series = shown.map(priority => periods.map(period => counts.get(period + ':' + priority) || 0));
     const style = getComputedStyle(monitor);
-    const colors = shown.map(priority => style.getPropertyValue('--' + priority.toLowerCase()).trim());
+    const colors = shown.map(priority => priority === 'Minor' ? '#79B9ED' : style.getPropertyValue('--' + priority.toLowerCase()).trim());
     const labels = periods.map(period => {
       const [periodYear, unit] = period.split('-');
       if (weekly) return `${unit} / ${periodYear.slice(-2)}`;
@@ -2123,7 +2123,7 @@ readDashboardData(byId('seed')).then(data => {
       undefined, {
         labels: shown,
         colors,
-        labelColors: shown.map(p => ['#a81f36', '#a75013', '#775b08'][priorities.indexOf(p)]),
+        labelColors: shown.map(p => ['#a81f36', '#a75013', '#245F98'][priorities.indexOf(p)]),
         onPeriodSelect: index => selectChartPeriod(periods[index], weekly)
       });
   }
@@ -2170,7 +2170,7 @@ readDashboardData(byId('seed')).then(data => {
     svg.setAttribute('viewBox','0 0 1100 260');svg.style.cssText='width:100%;min-width:850px;display:block';
     const add=(tag,attrs,txt)=>{const e=document.createElementNS(svg.namespaceURI,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(txt!==undefined)e.textContent=txt;svg.append(e);return e;};
     const max=Math.max(1,...counts.map(r=>r.reduce((a,b)=>a+b,0)))*1.18, scale=190/max, step=1040/days;
-    const colors=['#e94b40','#f39b13','#edc31b'];
+    const colors=['#e94b40','#f39b13','#79B9ED'];
     for(let t=0;t<=4;t++){const yy=220-t*190/4;add('line',{x1:40,x2:1080,y1:yy,y2:yy,stroke:'#ddd','stroke-opacity':'.5'});add('text',{x:34,y:yy+3,'text-anchor':'end','font-size':10,fill:'#666'},Math.round(max*t/4));}
     counts.forEach((r,i)=>{const x=40+i*step+2;let yy=220;const sum=r.reduce((a,b)=>a+b,0);r.forEach((v,k)=>{if(!v)return;const h=v*scale;yy-=h;const bar=add('rect',{x,y:yy,width:step-4,height:h,fill:colors[k]}); const tip=document.createElementNS(svg.namespaceURI,'title'); tip.textContent=`${i+1} ${dailyMonthLabel(period)} | ${priorities[k]}: ${v} งาน\n`+dailyJobs[i][k].map(j=>`JB_ID: ${j[1]} | SUBCAUSE2: ${String(data.get(j[1])?.[2] ?? '').trim() || 'ไม่พบข้อมูล SUBCAUSE2'}`).join('\n'); bar.append(tip); bar.style.cursor='help'; bar.setAttribute('tabindex','0'); bar.setAttribute('aria-label',tip.textContent);if(h>11)add('text',{x:x+(step-4)/2,y:yy+h/2+3,'text-anchor':'middle','font-size':10,'pointer-events':'none',fill:k===2?'#333':'white'},v);});if(sum)add('text',{x:x+(step-4)/2,y:yy-4,'text-anchor':'middle','font-size':11,fill:'#333'},sum);add('text',{x:x+(step-4)/2,y:236,'text-anchor':'middle','font-size':10,fill:'#666'},i+1);});
     if(!total) add('text',{x:550,y:115,'text-anchor':'middle',fill:'#666','font-size':16},'ไม่มีข้อมูลวันที่รายวัน');chart.append(svg);
@@ -2788,22 +2788,25 @@ readDashboardData(byId('seed')).then(data => {
       if (!areas.length) appendRow(teamAreas,['ไม่มีงานตรงตัวกรอง','0','—','—']);
     }
 
-    const bars = get('bars');
+    const bars=get('bars'), pie=get('system-pie'), legend=get('system-legend');
     const systemJobs=nwJobs || filtered;
-    bars.replaceChildren();
-    if(nwJobs) bars.append(el('p','hint','เฉพาะ Not Waive · '+fmt(systemJobs.length)+' งาน'));
-    for (const [name,jobs] of [...bucket(systemJobs,j=>j.system)].sort((a,b)=>b[1].length-a[1].length)) {
-      const bar = el('div','ana-bar');
-      const meter = el('meter');
-      meter.max = systemJobs.length;
-      meter.value = jobs.length;
-      meter.setAttribute('aria-label',name);
-      const systemSla = summarize(jobs);
-      bar.append(el('span','',name),meter,el('span','',fmt(jobs.length)+' ('+fmtPct(jobs.length,systemJobs.length)+
-        ') · SLA Before '+systemSla.sla+' · SLA After '+systemSla.slaAfter));
-      bars.append(bar);
-    }
-    if (!systemJobs.length) bars.append(el('p','hint','ไม่มีงานตรงตัวกรอง'));
+    const total=systemJobs.length;
+    get('system-total').textContent=(nwJobs?'เฉพาะ Not Waive · ':'')+fmt(total)+' งานตามตัวกรอง';
+    bars.replaceChildren();pie.replaceChildren();legend.replaceChildren();pie.style.background='#edf4ef';pie.onclick=null;pie.onmousemove=null;pie.title='';
+    const center=el('div','nw-center');center.append(el('strong','',fmt(total)),el('small','','จำนวนงานรวม'));pie.append(center);
+    const palette={MBB:'#527fb9',EDS:'#936db5',FBB:'#d49a35',Splitter:'#368568'};
+    const grouped=bucket(systemJobs,j=>j.system);
+    const rows=Object.keys(palette).map(name=>({name,items:grouped.get(name)||[]})).sort((a,b)=>b.items.length-a.items.length);
+    const max=Math.max(1,...rows.map(r=>r.items.length));let angle=0;const stops=[];
+    const choose=name=>{const all=Object.keys(palette);const sole=all.filter(k=>!excludedSystems.has(k));excludedSystems.clear();if(!(sole.length===1&&sole[0]===name))all.filter(k=>k!==name).forEach(k=>excludedSystems.add(k));data=undefined;refresh();};
+    const describe=r=>{const stat=summarize(r.items);return r.name+' · '+fmt(r.items.length)+' งาน ('+fmtPct(r.items.length,total)+')\nSLA Before '+stat.sla+' · SLA After '+stat.slaAfter;};
+    rows.forEach(r=>{const n=r.items.length,pct=total?100*n/total:0,color=palette[r.name],label=total?fmtPct(n,total):'0%';
+      const bind=node=>{node.title=describe(r);node.style.cursor='pointer';node.tabIndex=0;node.setAttribute('role','button');node.onclick=()=>choose(r.name);node.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(r.name);}};};
+      const row=el('div','nw-row'),head=el('div','nw-label'),track=el('div','nw-track'),bar=el('div');head.append(el('span','',r.name),el('strong','',fmt(n)+' งาน'));bar.style.cssText=`background:${color};width:${100*n/max}%`;track.append(bar);row.append(head,track);bind(row);bars.append(row);
+      const item=el('div','nw-item'),dot=el('span','nw-dot');dot.style.background=color;item.append(dot,el('span','',r.name),el('strong','',label+' · '+fmt(n)));bind(item);legend.append(item);
+      if(pct>0){stops.push(`${color} ${angle}% ${angle+pct}%`);if(pct>=7){const mid=(angle+pct/2)*Math.PI/50,t=el('span','nw-pct',label);t.style.left=(50+38.5*Math.sin(mid))+'%';t.style.top=(50-38.5*Math.cos(mid))+'%';pie.append(t);}angle+=pct;}
+    });
+    if(total){pie.style.background='conic-gradient('+stops.join(',')+')';const hitAt=e=>{const b=pie.getBoundingClientRect(),x=e.clientX-b.left-b.width/2,y=e.clientY-b.top-b.height/2;if(Math.hypot(x,y)<=b.width*.27||Math.hypot(x,y)>b.width*.5)return null;const a=(Math.atan2(x,-y)*180/Math.PI+360)%360/3.6;let sum=0;return rows.find(r=>{sum+=100*r.items.length/total;return a<sum;});};pie.onmousemove=e=>{const r=hitAt(e);pie.title=r?describe(r):fmt(total)+' งาน';pie.style.cursor=r?'pointer':'default';};pie.onclick=e=>{const r=hitAt(e);if(r)choose(r.name);};}
     const months25 = new Set(data.filter(j=>j.year===2025).map(j=>j.month));
     const months26 = new Set(data.filter(j=>j.year===2026).map(j=>j.month));
     const common = [...months25].filter(m=>months26.has(m) && inMonth(m)).sort((a,b)=>a-b);
