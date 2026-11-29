@@ -2685,15 +2685,17 @@ readDashboardData(byId('seed')).then(data => {
     const inMonth = m => (!month || m>=month) && (!monthTo || m<=monthTo);
     const control = get('control').value;
     const company = get('company').value, team = get('team').value;
-    const teamScope = data.filter(job=>inMonth(job.month) && (!company || job.companyKey===company) &&
+    const monthlyTeamScope = data.filter(job=>(!company || job.companyKey===company) &&
       (!team || job.teamKey===team) && !excludedSystems.has(job.system) && !excludedPriorities.has(job.priority) &&
       (!control || (control==='exclude' ? job.control!=='Uncontrollable' : job.control===control)));
+    const teamScope = monthlyTeamScope.filter(job=>inMonth(job.month));
     const scope = teamScope.filter(job=>!province || job.province===province);
     const selected = job=>!districtSelection.size || districtSelection.has(job.key);
     const period = scope.filter(job=>!year || job.year===year);
     const filtered = period.filter(selected);
     const stat = summarize(filtered);
-    renderMonthly(filtered,year,month,monthTo);
+    const monthlyScope = monthlyTeamScope.filter(job=>(!province || job.province===province) && (!year || job.year===year) && selected(job));
+    renderMonthly(monthlyScope,year,0,0);
     const nwJobs = renderNotWaive(filtered);
     const kpis = get('kpis');
     kpis.replaceChildren();
