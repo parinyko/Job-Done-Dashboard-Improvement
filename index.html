@@ -251,8 +251,8 @@ main,section,.panel,.dwdm-panel,.repair-layout>div,.split>section,.dwdm-charts>s
       <label class="mode">พื้นที่ต่อช่อง <select id="repair-size">
         <option value="1">1 ตร.ม. (1 × 1 ม.)</option>
         <option value="10">100 ตร.ม. (10 × 10 ม.)</option>
-        <option value="100" selected>10,000 ตร.ม. (100 × 100 ม.)</option>
-        <option value="500">250,000 ตร.ม. (500 × 500 ม.)</option>
+        <option value="100">10,000 ตร.ม. (100 × 100 ม.)</option>
+        <option value="500" selected>250,000 ตร.ม. (500 × 500 ม.)</option>
         <option value="1000">1,000,000 ตร.ม. (1 × 1 กม.)</option>
       </select></label>
     </div>
@@ -266,7 +266,7 @@ main,section,.panel,.dwdm-panel,.repair-layout>div,.split>section,.dwdm-charts>s
       <p id="repair-message" class="hint" role="status"></p>
     </div>
     <div>
-      <h3>จำนวนงานรายช่อง</h3>
+      <h3>จำนวนงานรายช่อง</h3><div class="panel-controls"><label class="mode">แนวจัดระเบียบสาย <select id="repair-road-cell"><option value="all">ทั้งหมด</option><option value="yes">อยู่ในระยะ 500 ม. จากแนวจัดระเบียบสาย</option><option value="no">อยู่นอกระยะ 500 ม. (จากเส้นที่โหลด)</option></select></label></div><p class="hint" id="repair-road-cell-info" role="status"></p>
       <div class="matrix-wrap"><table class="repair-table">
         <thead><tr><th scope="col">Lat, Long จุดกึ่งกลาง</th><th scope="col">งาน</th><th scope="col">งาน/ตร.ม.</th></tr></thead>
         <tbody id="repair-table"></tbody>
@@ -826,6 +826,30 @@ function createRepairMapView(prefix = '', autoFit = false) {
   const repairDistricts = new Set();
   let repairMissingCount = 0;
   let repairCells = [], repairPage = 0, repairBounds, repairData;
+  let cellRoadFeatures=[], roadCellIndex=null, roadCellSize=0;
+  function roadCells(size){
+    if(roadCellIndex && roadCellSize===size)return roadCellIndex;
+    const hits=new Set(), radius=500/size, r2=radius*radius;
+    function project(p){return [repairRadius*(p[0]-repairOrigin[0])*repairRadians*repairParallel/size,repairRadius*(Math.sin(p[1]*repairRadians)-repairOriginSin)/repairParallel/size];}
+    // Index only occupied cells, avoiding huge buffers for 1m grids.
+    const bucketSize=Math.max(1,Math.ceil(radius)), buckets=new Map();
+    for(const c of repairCells){const key=Math.floor(c.x/bucketSize)+','+Math.floor(c.y/bucketSize);if(!buckets.has(key))buckets.set(key,[]);buckets.get(key).push(c);}
+    function segment(a,b){
+      const [x,y]=project(a),[u,v]=project(b);if(![x,y,u,v].every(Number.isFinite))return;
+      const dx=u-x,dy=v-y,len=dx*dx+dy*dy;
+      function pointRect(px,py,i,j){return Math.max(i-px,0,px-i-1)**2+Math.max(j-py,0,py-j-1)**2;}
+      function pointSeg(px,py){const t=len?Math.max(0,Math.min(1,((px-x)*dx+(py-y)*dy)/len)):0;return (px-x-t*dx)**2+(py-y-t*dy)**2;}
+      function near(i,j){
+        let lo=0,hi=1;
+        for(const [p,d,min,max] of [[x,dx,i,i+1],[y,dy,j,j+1]]){if(!d){if(p<min||p>max){lo=2;break;}}else{const t1=(min-p)/d,t2=(max-p)/d;lo=Math.max(lo,Math.min(t1,t2));hi=Math.min(hi,Math.max(t1,t2));}}
+        if(lo<=hi)return true;
+        return Math.min(pointRect(x,y,i,j),pointRect(u,v,i,j),pointSeg(i,j),pointSeg(i+1,j),pointSeg(i,j+1),pointSeg(i+1,j+1))<=r2;
+      }
+      for(let i=Math.floor((Math.min(x,u)-radius-1)/bucketSize);i<=Math.floor((Math.max(x,u)+radius)/bucketSize);i++)for(let j=Math.floor((Math.min(y,v)-radius-1)/bucketSize);j<=Math.floor((Math.max(y,v)+radius)/bucketSize);j++)for(const c of buckets.get(i+','+j)||[]){const key=c.x+','+c.y;if(!hits.has(key)&&near(c.x,c.y))hits.add(key);}
+    }
+    for(const f of cellRoadFeatures){const g=f.geometry;if(!g||!['LineString','MultiLineString'].includes(g.type))continue;for(const line of g.type==='LineString'?[g.coordinates]:g.coordinates){for(let i=1;i<line.length;i++)segment(line[i-1],line[i]);}}
+    roadCellSize=size;return roadCellIndex=hits;
+  }
 
   function drawDistrictCounts(missingCount,jobCount) {
     const table = mapElement('district-counts');
@@ -869,7 +893,11 @@ function createRepairMapView(prefix = '', autoFit = false) {
     table.replaceChildren();
     const start = repairPage * repairPageSize;
     const area = Number(mapElement('repair-size').value) ** 2;
-    for (const cell of repairCells.slice(start, start + repairPageSize)) {
+    const mode=prefix?'all':mapElement('repair-road-cell').value;
+    const hits=mode==='all'?null:roadCells(Math.sqrt(area));
+    const visible=mode==='all'?repairCells:!cellRoadFeatures.length?[]:repairCells.filter(c=>hits.has(c.x+','+c.y)===(mode==='yes'));
+    if(!prefix)mapElement('repair-road-cell-info').textContent=fmt(visible.length)+' ช่อง · '+fmt(visible.reduce((n,c)=>n+c.count,0))+' งาน · ระยะจากเส้นถึงขอบช่อง ≤ 500 ม. · '+(cellRoadFeatures.length?'อ้างอิงเฉพาะแนวถนนที่โหลดแล้ว ไม่ยืนยันพื้นที่ที่ยังไม่ได้โหลด':'ยังไม่มีข้อมูลเส้นถนน กรุณาเปิดแนวจัดระเบียบสายและซูมเพื่อโหลด');
+    for (const cell of visible.slice(start, start + repairPageSize)) {
       const row = el('tr');
       const center = repairGridLngLat(cell.x + 0.5, cell.y + 0.5, Math.sqrt(area));
       const button = el('button','repair-location',center[1].toFixed(6)+', '+center[0].toFixed(6));
@@ -884,7 +912,7 @@ function createRepairMapView(prefix = '', autoFit = false) {
       row.append(location,el('td','',fmt(cell.count)),el('td','',String(Number((cell.count / area).toPrecision(5)))));
       table.append(row);
     }
-    const pages = Math.ceil(repairCells.length / repairPageSize);
+    const pages = Math.ceil(visible.length / repairPageSize);
     mapElement('repair-page').textContent = pages ? fmt(repairPage + 1)+' / '+fmt(pages) : 'ไม่มีข้อมูล';
     mapElement('repair-prev').disabled = repairPage === 0;
     mapElement('repair-next').disabled = repairPage + 1 >= pages;
@@ -969,6 +997,7 @@ function createRepairMapView(prefix = '', autoFit = false) {
             function refreshRoadCache(){
               const source=repairMap.getSource(cacheSource);if(!source)return;
               source.setData({type:'FeatureCollection',features:Array.from(roadCache.values())});
+              if(!prefix){cellRoadFeatures=Array.from(roadCache.values());roadCellIndex=null;repairPage=0;refreshRepairTable();}
             }
             function rememberRoads(){
               if(!toggle.checked)return;
@@ -1146,6 +1175,7 @@ function createRepairMapView(prefix = '', autoFit = false) {
       south = Math.min(south,lat); north = Math.max(north,lat);
     }
     repairBounds = points.length ? [west,south,east,north] : null;
+    roadCellIndex=null;
     repairCells = [...cells.values()].sort((a,b)=>b.count-a.count || a.x-b.x || a.y-b.y);
     const polygons = repairCells.map(cell=>{
       const lower = repairGridLngLat(cell.x,cell.y,size);
@@ -1167,6 +1197,7 @@ function createRepairMapView(prefix = '', autoFit = false) {
     updateRepairLayers();
   }
 
+  if(!prefix)mapElement('repair-road-cell').onchange=()=>{repairPage=0;refreshRepairTable();};
   mapElement('repair-size').onchange = drawRepairSelection;
   mapElement('repair-fit').onclick = ()=>{
     if (repairDistricts.size) {
