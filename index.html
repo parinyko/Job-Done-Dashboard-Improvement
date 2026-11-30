@@ -110,6 +110,9 @@ main,section,.panel,.dwdm-panel,.repair-layout>div,.split>section,.dwdm-charts>s
 #osp-dashboard .repair-panel .repair-layout>div{min-width:0;}
 #osp-dashboard #repair-map{width:100%;height:clamp(350px,70vh,800px);box-sizing:border-box;}
 #osp-dashboard #osp-area-basemap{box-sizing:border-box;}
+</style><style id="osp-sticky-sidebar-style">
+#osp-dashboard{width:calc(100% - 24px);max-width:none}.osp-sticky-layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:16px;align-items:start}.osp-sticky-content{min-width:0}.osp-sticky-sidebar{position:sticky;top:8px;max-height:calc(100dvh - 16px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;z-index:21;background:#fff;border:1px solid #d9e9df;border-radius:12px;padding:12px;min-width:0}.osp-sticky-sidebar h3{margin:0 0 10px}.osp-sticky-sidebar .toolbar{display:grid!important;grid-template-columns:minmax(0,1fr);padding:0!important;border:0!important;margin:0 0 12px!important;gap:8px!important}.osp-sticky-sidebar .toolbar>label{display:grid;gap:4px;white-space:normal}.osp-sticky-sidebar .toolbar select,.osp-sticky-sidebar .site-search{width:100%;margin:0;min-width:0}.osp-sticky-sidebar #filters{display:grid;gap:6px}.osp-sticky-sidebar .multi-filter,.osp-sticky-sidebar .multi-options{width:100%;min-width:0;max-width:100%;overflow-wrap:anywhere}.osp-sticky-sidebar .reset{margin:0;width:100%}.osp-side-area{border-top:1px solid #d9e9df;padding-top:12px}.osp-side-area button{margin-bottom:6px!important}.osp-side-area select,.osp-side-area input{width:100%;min-width:0!important;max-width:100%;font:inherit}.osp-side-area #osp-area-district-options{grid-template-columns:minmax(0,1fr)!important}.osp-side-area details{padding:8px!important}.osp-sticky-content .split{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+@media(max-width:760px){.osp-sticky-layout{grid-template-columns:minmax(0,1fr);gap:8px}.osp-sticky-sidebar{top:0;max-height:35dvh}.osp-sticky-sidebar .toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}.osp-sticky-sidebar #filters{grid-column:1/-1}.osp-sticky-sidebar .toolbar>button{grid-column:1/-1}}
 </style></head>
 <body>
 <header><div class="wrap hero"><div><div class="brand">OSP BKK</div><h1>OSP Subcauses for Improvement</h1><p>วิเคราะห์งานตาม SUBCAUSE2 และ SUBSYSTEM</p></div><label class="upload">＋ อัปโหลด Excel <input id="upload" type="file" accept=".xlsx,.xls,.xlsm" multiple aria-label="อัปโหลด Excel"></label></div></header>
@@ -202,7 +205,7 @@ main,section,.panel,.dwdm-panel,.repair-layout>div,.split>section,.dwdm-charts>s
 </nav>
 
 <main class="wrap" id="osp-dashboard">
-<div class="toolbar"><label>ปี <select id="year"><option value="">ทุกปี</option></select></label><label>เดือน <select id="month"><option value="">ทุกเดือน</option></select></label><label>ZONE_BY_SITE <select id="zone"><option value="">ทุกโซน</option></select></label><label>Temp / Per. <select id="temp-per"><option value="">ทั้งหมด</option></select></label><label class="site-filter">SITE_CODE <input class="site-search" id="site" type="search" placeholder="เช่น SITE1, SITE2" autocomplete="off" spellcheck="false"></label><span id="filters"></span><button class="reset" id="reset">ล้างตัวกรอง</button></div>
+<div class="osp-sticky-layout"><aside class="osp-sticky-sidebar" aria-label="ตัวกรองหน้าแรก"><h3>ตัวกรอง</h3><div class="toolbar"><label>ปี <select id="year"><option value="">ทุกปี</option></select></label><label>เดือน <select id="month"><option value="">ทุกเดือน</option></select></label><label>ZONE_BY_SITE <select id="zone"><option value="">ทุกโซน</option></select></label><label>Temp / Per. <select id="temp-per"><option value="">ทั้งหมด</option></select></label><label class="site-filter">SITE_CODE <input class="site-search" id="site" type="search" placeholder="เช่น SITE1, SITE2" autocomplete="off" spellcheck="false"></label><span id="filters"></span><button class="reset" id="reset">ล้างตัวกรอง</button></div><div class="osp-side-area"><h3>พื้นที่</h3><button class="reset" id="osp-area-clear" type="button">ทุกพื้นที่</button> <button class="reset" id="osp-area-metro" type="button">กรุงเทพฯ และปริมณฑล</button><details open style="margin:12px 0;padding:12px;border:1px solid #c5dfce;border-radius:10px;background:#f5fbf6"><summary style="cursor:pointer;font-weight:600">เลือกเขต / อำเภอ (เลือกได้หลายพื้นที่)</summary><div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><select id="osp-area-province" aria-label="จังหวัด" style="min-width:160px"><option value="">ทุกจังหวัด</option></select><input id="osp-area-district-search" placeholder="ค้นหาเขต / อำเภอ" aria-label="ค้นหาเขตหรืออำเภอ" style="min-width:180px"></div><div id="osp-area-district-options" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;max-height:200px;overflow:auto"></div><p id="osp-area-selected" class="hint" aria-live="polite"></p></details></div></aside><div class="osp-sticky-content">
 <p id="status" class="status" role="status"></p>
 <button id="save-dashboard" class="reset" type="button" hidden>ดาวน์โหลด HTML พร้อมข้อมูลล่าสุด</button>
 <section class="cards" aria-label="จำนวนงาน"><div class="card"><span>งานที่ตรงตัวกรอง</span><strong id="total"></strong><small>นับตาม JB_ID</small></div><div class="card"><span>ปี 2025</span><strong id="y2025"></strong><small id="coverage2025"></small></div><div class="card"><span>ปี 2026</span><strong id="y2026"></strong><small id="coverage2026"></small></div></section>
@@ -239,7 +242,7 @@ main,section,.panel,.dwdm-panel,.repair-layout>div,.split>section,.dwdm-charts>s
     <div><h3 id="assign-to-title">ASSIGN_TO</h3><div id="assign-to-bars" class="wfm-bars" role="region" aria-labelledby="assign-to-title" tabindex="0"></div></div>
   </div>
 </section>
-<section class="panel ana-panel"><h3>แผนที่งานตามพื้นที่</h3><p class="hint">คลิกเขต/อำเภอเพื่อกรองเฉพาะหน้านี้ · คลิกซ้ำเพื่อยกเลิก · ชี้เมาส์เพื่อดูจำนวนงานแยกกลุ่ม</p><button class="reset" id="osp-area-clear" type="button">ทุกพื้นที่</button> <button class="reset" id="osp-area-metro" type="button">กรุงเทพฯ และปริมณฑล</button><details open style="margin:12px 0;padding:12px;border:1px solid #c5dfce;border-radius:10px;background:#f5fbf6"><summary style="cursor:pointer;font-weight:600">เลือกเขต / อำเภอ (เลือกได้หลายพื้นที่)</summary><div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><select id="osp-area-province" aria-label="จังหวัด" style="min-width:160px"><option value="">ทุกจังหวัด</option></select><input id="osp-area-district-search" placeholder="ค้นหาเขต / อำเภอ" aria-label="ค้นหาเขตหรืออำเภอ" style="min-width:180px"></div><div id="osp-area-district-options" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;max-height:200px;overflow:auto"></div><p id="osp-area-selected" class="hint" aria-live="polite"></p></details><div style="margin:12px 0;padding:12px 16px;border:1px solid #b7d8c0;border-radius:10px;background:#f5fbf6"><div id="osp-area-total-label" style="font-weight:600">จำนวนงานรวมทุกพื้นที่</div><strong id="osp-area-total" style="font-size:26px;color:#166534" aria-live="polite">0 งาน</strong></div><div id="osp-area-map-legend" class="ana-map-legend"></div><div id="osp-area-basemap" style="width:100%;height:clamp(350px,70vh,800px);border-radius:10px;background:#f1fbf5"></div><p class="hint" id="osp-area-map-status" aria-live="polite"></p></section>
+<section class="panel ana-panel"><h3>แผนที่งานตามพื้นที่</h3><p class="hint">คลิกเขต/อำเภอเพื่อกรองเฉพาะหน้านี้ · คลิกซ้ำเพื่อยกเลิก · ชี้เมาส์เพื่อดูจำนวนงานแยกกลุ่ม</p><div style="margin:12px 0;padding:12px 16px;border:1px solid #b7d8c0;border-radius:10px;background:#f5fbf6"><div id="osp-area-total-label" style="font-weight:600">จำนวนงานรวมทุกพื้นที่</div><strong id="osp-area-total" style="font-size:26px;color:#166534" aria-live="polite">0 งาน</strong></div><div id="osp-area-map-legend" class="ana-map-legend"></div><div id="osp-area-basemap" style="width:100%;height:clamp(350px,70vh,800px);border-radius:10px;background:#f1fbf5"></div><p class="hint" id="osp-area-map-status" aria-live="polite"></p></section>
 <section class="panel repair-panel" aria-labelledby="repair-title">
   <div class="heading">
     <h2 id="repair-title">แผนที่ตำแหน่งงานซ่อม</h2>
@@ -288,7 +291,7 @@ main,section,.panel,.dwdm-panel,.repair-layout>div,.split>section,.dwdm-charts>s
     </table>
   </div>
 </section>
-</main>
+</div></div></main>
 <main class="wrap" id="dwdm" hidden>
   <h2>DWDM Fault Monitoring</h2>
   <section class="dwdm-panel">
@@ -2857,7 +2860,7 @@ readDashboardData(byId('seed')).then(data => {
   (()=>{
     const page=byId('osp-dashboard'), get=name=>byId('osp-area-'+name);
     const districtSelection=new Set();
-    let locations, scope=[];
+    let locations, scope=[], selectedProvince="";
     const renderMain=()=>window.ospRenderMain();
     function ensureLocations(){
       if(!locations){const previous=data; collect(false); locations=new Map(data.map(j=>[j.id,j])); data=previous;}
@@ -2874,7 +2877,7 @@ readDashboardData(byId('seed')).then(data => {
       for(const j of jobs) if(j.province && j.district) counts.set(j.key,(counts.get(j.key)||0)+1);
       const options=new Map(jobs.filter(j=>j.province && j.district).map(j=>[j.key,j]));
       for(const key of districtSelection) if(!options.has(key)){const [p,d]=key.split('|');options.set(key,{key,province:p,district:d});}
-      const provincesList=[...new Set([...options.values()].map(j=>j.province))].sort((a,b)=>a.localeCompare(b,'th'));
+      const provincesList=[...new Set([...options.values()].map(j=>j.province).concat(provinces,selectedProvince ? [selectedProvince] : []))].sort((a,b)=>a.localeCompare(b,'th'));
       province.replaceChildren(new Option('ทุกจังหวัด',''),...provincesList.map(p=>new Option(p,p)));
       province.value=provincesList.includes(previous)?previous:'';
       host.replaceChildren();
@@ -2890,16 +2893,16 @@ readDashboardData(byId('seed')).then(data => {
       const jobs=scope.map(r=>locations.get(code(r[6]))).filter(Boolean);
       refreshDistrictPicker(jobs);
       const stats=new Map([...bucket(jobs,j=>j.key)].map(([key,items])=>[key,{...summarize(items),groups:new Map([...bucket(items,j=>j.system)].map(([g,v])=>[g,v.length]))}]));
-      const shownStats=districtSelection.size?new Map([...stats].filter(([key])=>districtSelection.has(key))):stats;
+      const shownStats=new Map([...stats].filter(([key])=>(!selectedProvince || key.split('|')[0]===selectedProvince) && (!districtSelection.size || districtSelection.has(key))));
       get('total').textContent=fmt([...shownStats.values()].reduce((sum,v)=>sum+v.total,0))+' งาน';
-      get('total-label').textContent=districtSelection.size?'จำนวนงานรวม '+districtSelection.size+' เขต/อำเภอที่เลือก':'จำนวนงานรวมทุกพื้นที่';
-      updateMapOverlay('',shownStats);
-      get('clear').textContent=districtSelection.size?'ยกเลิกพื้นที่ที่เลือก ('+districtSelection.size+')':'ทุกพื้นที่';
+      get('total-label').textContent=districtSelection.size?'จำนวนงานรวม '+districtSelection.size+' เขต/อำเภอที่เลือก':selectedProvince?'จำนวนงานรวมจังหวัด '+selectedProvince:'จำนวนงานรวมทุกพื้นที่';
+      updateMapOverlay(selectedProvince,shownStats);
+      get('clear').textContent=districtSelection.size?'ยกเลิกพื้นที่ที่เลือก ('+districtSelection.size+')':selectedProvince?'ยกเลิกจังหวัดที่เลือก':'ทุกพื้นที่';
     }
-    window.ospAreaFilter={match:r=>{if(!districtSelection.size)return true;ensureLocations();return districtSelection.has(locations.get(code(r[6]))?.key);},update:r=>{scope=r;refreshOverlay();openAnalysisMap();},clear:()=>districtSelection.clear()};
-    get('province').onchange=()=>refreshOverlay();
+    window.ospAreaFilter={match:r=>{if(!districtSelection.size && !selectedProvince)return true;ensureLocations();const loc=locations.get(code(r[6]));return (!selectedProvince || loc?.province===selectedProvince) && (!districtSelection.size || districtSelection.has(loc?.key));},update:r=>{scope=r;refreshOverlay();openAnalysisMap();},clear:()=>{districtSelection.clear();selectedProvince="";get("province").value="";}};
+    get('province').onchange=()=>{selectedProvince=get('province').value;districtSelection.clear();renderMain();};
     get('district-search').oninput=()=>refreshOverlay();
-    get('clear').onclick=()=>{districtSelection.clear();renderMain();};
+    get('clear').onclick=()=>{districtSelection.clear();selectedProvince='';get('province').value='';renderMain();};
     get('metro').onclick=()=>analysisMap?.fitBounds(repairMetroBounds,{padding:30,duration:300});
     window.addEventListener('repair-data-updated',()=>{locations=undefined;renderMain();});
     window.addEventListener('hashchange',()=>{if(!page.hidden){openAnalysisMap();refreshOverlay();}});
@@ -2969,7 +2972,7 @@ readDashboardData(byId('seed')).then(data => {
       props.sla = stat?.sla || '—';
       props.slaAfter = stat?.slaAfter || '—';
       props.selected = districtSelection.has(props.key);
-      props.visible = !districtSelection.size || props.selected;
+      props.visible = !districtSelection.size || props.selected; props.wholeProvince=!!province && !districtSelection.size;
       props.weight = Math.sqrt(props.jobs/max);
     }
     analysisMap.getSource('analysis-areas').setData({type:'FeatureCollection',features:overlay});
@@ -2977,7 +2980,7 @@ readDashboardData(byId('seed')).then(data => {
       type:'FeatureCollection',
       features:labelAreas.flatMap(feature=>{
         const jobs = stats.get(feature.properties.key)?.total || 0;
-        return jobs ? [{...feature,properties:{count:fmt(jobs)}}] : [];
+        return (jobs || (province && !districtSelection.size)) ? [{...feature,properties:{count:fmt(jobs)}}] : [];
       })
     });
     if (cameraProvinceChanged) {
@@ -3048,7 +3051,7 @@ readDashboardData(byId('seed')).then(data => {
           ...[...provinceColors].flatMap(([name,colors])=>[name,colors[shade]]),shade===0?'#d1d5db':'#6b7280'];
         analysisMap.addLayer({id:'analysis-area-fill',type:'fill',source,paint:{
           'fill-color':['interpolate',['linear'],['get','weight'],0,provinceColor(0),1,provinceColor(1)],
-          'fill-opacity':['case',['!', ['get','visible']],0,['>', ['get','jobs'],0],0.72,['get','selected'],0.25,0]
+          'fill-opacity':['case',['!', ['get','visible']],0,['>', ['get','jobs'],0],0.72,['get','selected'],0.25,['get','wholeProvince'],0.25,0]
         }});
         analysisMap.addLayer({id:'analysis-area-line',type:'line',source,paint:{
           'line-color':['case',['>', ['get','jobs'],0],provinceColor(1),'#94a3b8'],
