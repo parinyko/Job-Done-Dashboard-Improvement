@@ -995,7 +995,7 @@ function createRepairMapView(prefix = '', autoFit = false) {
             const token=++roadRequest, id=selectRoad.value; roadPopup.remove(); showRoadInfo(roadDetail,id===''?[]:[routeInfo[Number(id)]]);
             const layer='osp-organized-roads';
             if(!repairMap.getLayer(layer)){status.textContent='ไม่พบชั้นข้อมูลถนน';return;}
-            toggle.checked=true;repairMap.setLayoutProperty(layer,'visibility','visible');
+            toggle.checked=true;repairMap.setLayoutProperty(layer,'visibility','visible');if(repairMap.getLayer('osp-road-persistent'))repairMap.setLayoutProperty('osp-road-persistent','visibility','visible');
             let names=roadNames;
             if(id!==''){
               let name=routes[Number(id)].split('(')[0].trim().replace(/\s+(ขาเข้า|ขาออก|ฝั่งคี่|ฝั่งคู่|ฝั่งเหนือ|รวมซอยแยก|ทุกแยกซอย).*$/,'');
@@ -1004,13 +1004,41 @@ function createRepairMapView(prefix = '', autoFit = false) {
               repairMap.setFilter(layer,['any',...['name','name:th','name_th','name:local'].map(k=>['in',['coalesce',['get',k],''],['literal',names]])]);
               status.textContent='กำลังค้นหา '+name+' ...';
               try{
-                const q=new URLSearchParams({q:name+' กรุงเทพมหานคร ประเทศไทย',format:'jsonv2',polygon_geojson:'1',limit:'5',viewbox:'100.1,14.2,101.1,13.3',bounded:'1', 'accept-language':'th'});
-                const response=await fetch('https://nominatim.openstreetmap.org/search?'+q);if(!response.ok)throw Error('search');const results=await response.json();if(token!==roadRequest)return;
-                const hit=results.find(r=>['highway','place'].includes(r.category||r.class))||results[0];if(!hit)throw Error('not found');
+                const cacheLayer='osp-road-persistent';
+                if(repairMap.getLayer(cacheLayer))repairMap.setFilter(cacheLayer,repairMap.getFilter(layer));
+                function focusGeometry(features){
+                  const points=[];function walk(c){if(!Array.isArray(c))return;if(typeof c[0]==='number'&&Number.isFinite(c[1]))points.push(c);else c.forEach(walk);}
+                  for(const f of features)walk(f.geometry?.coordinates);
+                  if(!points.length)return false;
+                  const bounds=new maplibregl.LngLatBounds();points.forEach(p=>bounds.extend(p));repairMap.fitBounds(bounds,{padding:65,maxZoom:17,duration:900});return true;
+                }
+                const matches=f=>['name','name:th','name_th','name:local'].some(k=>roadKey(f.properties?.[k]||'')===roadKey(name));
+                const cached=repairMap.getSource('osp-road-persistent-source');
+                const data=cached?.getData?await cached.getData():cached?._data;
+                if(token!==roadRequest)return;
+                if(focusGeometry((data?.features||[]).filter(matches))){status.textContent='แสดงแนวถนนจากข้อมูลที่โหลดไว้: '+name;return;}
+                const local=roadSource?repairMap.querySourceFeatures(roadSource,{sourceLayer:'transportation_name'}).filter(matches):[];
+                if(focusGeometry(local)){status.textContent='แสดงแนวถนนจากแผนที่: '+name;return;}
+                const variants=[...new Set([name,key,name.replace(/\s+/g,' '),name.replace(/\s+/g,'' )])].filter(Boolean);
+                let hit=null;
+                for(const query of variants){
+                  if(token!==roadRequest)return;
+                  try{
+                    const q=new URLSearchParams({q:query+' ประเทศไทย',format:'jsonv2',polygon_geojson:'1',limit:'8',viewbox:'100.1,14.2,101.1,13.3',bounded:'1','accept-language':'th'});
+                    const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),8000);
+                    let results;try{const response=await fetch('https://nominatim.openstreetmap.org/search?'+q,{signal:controller.signal});if(!response.ok)throw Error('HTTP '+response.status);results=await response.json();}finally{clearTimeout(timer);}
+                    hit=results.find(r=>(r.category||r.class)==='highway'&&[r.name,r.display_name?.split(',')[0]].some(n=>roadKey(n||'')===roadKey(name)));
+                    if(hit)break;
+                  }catch(err){console.warn('Road search',err);}
+                  await new Promise(resolve=>setTimeout(resolve,1100));
+                }
+                if(token!==roadRequest)return;
+                if(!hit)throw Error('not found');
                 if(hit.geojson)repairMap.fire('osp-road-geometry',{geometry:hit.geojson,name});
-                const b=hit.boundingbox.map(Number);if(b.every(Number.isFinite))repairMap.fitBounds([[b[2],b[0]],[b[3],b[1]]],{padding:65,maxZoom:17,duration:900});else repairMap.flyTo({center:[Number(hit.lon),Number(hit.lat)],zoom:16});
+                const b=(hit.boundingbox||[]).map(Number);if(b.length===4&&b.every(Number.isFinite))repairMap.fitBounds([[b[2],b[0]],[b[3],b[1]]],{padding:65,maxZoom:17,duration:900});else repairMap.flyTo({center:[Number(hit.lon),Number(hit.lat)],zoom:16});
                 status.textContent='แสดงบริเวณ '+hit.display_name+' (แนวถนนตามชื่อ ไม่ใช่ช่วงงานที่ยืนยันแล้ว)';
-              }catch(e){if(token!==roadRequest)return;status.textContent='ค้นหาตำแหน่งอัตโนมัติไม่สำเร็จ กรุณาซูมไปยังพื้นที่เองหรือค้นหาใหม่';}
+              }catch(e){if(token!==roadRequest)return;status.textContent='ยังไม่พบแนวถนนที่ยืนยันได้: '+name+' — ตรวจสอบอินเทอร์เน็ต หรือค้นหาชื่อใน Google Maps';const link=document.createElement('a');link.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(name+' กรุงเทพมหานคร ประเทศไทย');link.target='_blank';link.rel='noopener noreferrer';link.textContent=' เปิด Google Maps';status.append(link);}
+
             }else{repairMap.setFilter(layer,['any',...['name','name:th','name_th','name:local'].map(k=>['in',['coalesce',['get',k],''],['literal',names]])]);status.textContent='แสดงทุกแนวถนนตามชื่อ';}
           }
           selectRoad.addEventListener('change',chooseRoad);focusRoad.addEventListener('click',chooseRoad);
