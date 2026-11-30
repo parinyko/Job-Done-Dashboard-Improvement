@@ -106,14 +106,36 @@ main,section,.panel,.dwdm-panel,.repair-layout>div,.split>section,.dwdm-charts>s
 #analyze-problems-osp .nw-legend{gap:4px;font-size:11px}
 @media(max-width:650px){#analyze-problems-osp .ana-content .nw-grid{grid-template-columns:minmax(0,1fr)}}
 </style><style id="road-polish">#osp-dashboard{width:min(1600px,calc(100% - 32px))}#osp-dashboard .panel,#osp-dashboard .card{border-color:#d9e9df;box-shadow:0 3px 14px #214e3010;border-radius:14px}#osp-dashboard .toolbar{padding:14px;background:white;border:1px solid #d9e9df;border-radius:12px;gap:10px}#osp-dashboard h2{font-size:19px;color:#214c35}#osp-dashboard .repair-layout{grid-template-columns:minmax(0,2.4fr) minmax(280px,1fr)}#osp-dashboard #repair-map{height:clamp(480px,65vh,780px)}.road-control{background:#f4faf6;border:1px solid #d2e7d9;border-radius:12px;padding:14px;margin:12px 0}.road-head{display:flex;justify-content:space-between;gap:8px;margin-bottom:10px}.road-head span{color:#52725d}.road-switch{display:flex;align-items:center;gap:8px;font-weight:600}.road-fields{display:grid;grid-template-columns:minmax(120px,1fr) minmax(160px,2fr) auto;gap:8px;align-items:end;margin:10px 0}.road-fields label{display:grid;gap:4px;min-width:0;font-size:12px;font-weight:600}.road-fields input,.road-fields select{width:100%;min-width:0;padding:9px;border:1px solid #cbded1;border-radius:8px;font:inherit;background:white}.road-fields button{background:#236746;color:white;font-weight:700}.road-info{padding:9px 10px;border-left:3px solid #dc2626;background:#fff;border-radius:5px;margin:5px 0;overflow-wrap:anywhere}.road-info strong{display:block;color:#203d2d}.road-info small{color:#61766a}.road-hover{max-height:260px;overflow:auto;font:13px/1.5 system-ui}.road-control small{color:#52725d}.road-control .hint:empty{display:none}@media(max-width:950px){#osp-dashboard .repair-layout{grid-template-columns:1fr}.road-fields{grid-template-columns:1fr}#osp-dashboard #repair-map{height:480px}}</style><style id="osp-equal-map-size">
-#osp-dashboard .repair-panel .repair-layout{grid-template-columns:minmax(0,1fr);}
+#osp-dashboard .repair-panel .repair-layout{grid-template-columns:minmax(0,7fr) minmax(0,3fr);gap:14px;align-items:start;border:1px solid #d9e9df;border-radius:12px;padding:12px;background:#fff;}
+#osp-dashboard .repair-panel .repair-layout>div:nth-child(2){border-left:1px solid #d9e9df;padding-left:12px;}
+#osp-dashboard .repair-panel .repair-layout>div:nth-child(2) .matrix-wrap{max-height:clamp(350px,70vh,800px);overflow:auto;}
+#osp-dashboard .repair-panel .repair-layout>div:nth-child(2) select{max-width:100%;width:100%;}
+#osp-dashboard .repair-panel .repair-layout>div:nth-child(2) .panel-controls{display:block;}
+@media(max-width:1100px){#osp-dashboard .repair-panel .repair-layout{grid-template-columns:minmax(0,1fr)}#osp-dashboard .repair-panel .repair-layout>div:nth-child(2){border-left:0;border-top:1px solid #d9e9df;padding:12px 0 0;}}
+
 #osp-dashboard .repair-panel .repair-layout>div{min-width:0;}
 #osp-dashboard #repair-map{width:100%;height:clamp(350px,70vh,800px);box-sizing:border-box;}
 #osp-dashboard #osp-area-basemap{box-sizing:border-box;}
 </style><style id="osp-sticky-sidebar-style">
 #osp-dashboard{width:calc(100% - 24px);max-width:none}.osp-sticky-layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:16px;align-items:start}.osp-sticky-content{min-width:0}.osp-sticky-sidebar{position:sticky;top:8px;max-height:calc(100dvh - 16px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;z-index:21;background:#fff;border:1px solid #d9e9df;border-radius:12px;padding:12px;min-width:0}.osp-sticky-sidebar h3{margin:0 0 10px}.osp-sticky-sidebar .toolbar{display:grid!important;grid-template-columns:minmax(0,1fr);padding:0!important;border:0!important;margin:0 0 12px!important;gap:8px!important}.osp-sticky-sidebar .toolbar>label{display:grid;gap:4px;white-space:normal}.osp-sticky-sidebar .toolbar select,.osp-sticky-sidebar .site-search{width:100%;margin:0;min-width:0}.osp-sticky-sidebar #filters{display:grid;gap:6px}.osp-sticky-sidebar .multi-filter,.osp-sticky-sidebar .multi-options{width:100%;min-width:0;max-width:100%;overflow-wrap:anywhere}.osp-sticky-sidebar .reset{margin:0;width:100%}.osp-side-area{border-top:1px solid #d9e9df;padding-top:12px}.osp-side-area button{margin-bottom:6px!important}.osp-side-area select,.osp-side-area input{width:100%;min-width:0!important;max-width:100%;font:inherit}.osp-side-area #osp-area-district-options{grid-template-columns:minmax(0,1fr)!important}.osp-side-area details{padding:8px!important}.osp-sticky-content .split{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
 @media(max-width:760px){.osp-sticky-layout{grid-template-columns:minmax(0,1fr);gap:8px}.osp-sticky-sidebar{top:0;max-height:35dvh}.osp-sticky-sidebar .toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}.osp-sticky-sidebar #filters{grid-column:1/-1}.osp-sticky-sidebar .toolbar>button{grid-column:1/-1}}
-</style></head>
+</style><style id="osp-responsive-cell-fit">
+#osp-dashboard .repair-panel{container-type:inline-size;max-width:100%;min-width:0}
+#osp-dashboard .repair-panel .repair-layout>div{min-width:0;max-width:100%}
+#osp-dashboard .repair-panel .repair-layout>div:nth-child(2) .panel-controls{width:100%;min-width:0;max-width:100%}
+#osp-dashboard .repair-panel .repair-layout>div:nth-child(2) .panel-controls .mode{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere}
+#osp-dashboard #repair-road-cell{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;margin:0}
+#osp-dashboard .repair-panel .repair-layout>div:nth-child(2) .hint{overflow-wrap:anywhere}
+#osp-dashboard .repair-panel .repair-table{width:100%;table-layout:fixed}
+#osp-dashboard .repair-panel .repair-table th,#osp-dashboard .repair-panel .repair-table td{white-space:normal;overflow-wrap:anywhere}
+#osp-dashboard .repair-panel .repair-table th:first-child{width:58%}
+#osp-dashboard .repair-panel .repair-location{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#osp-dashboard .road-fields{grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto}
+#osp-dashboard .road-fields input,#osp-dashboard .road-fields select{width:100%;min-width:0;max-width:100%}
+@container (max-width:1000px){#osp-dashboard .repair-panel .repair-layout{grid-template-columns:minmax(0,1fr)}#osp-dashboard .repair-panel .repair-layout>div:nth-child(2){border-left:0;border-top:1px solid #d9e9df;padding:12px 0 0}}
+@container (max-width:600px){#osp-dashboard .road-fields{grid-template-columns:minmax(0,1fr)}#osp-dashboard .road-fields button{width:100%}}
+</style>
+<style>.compact-job-popup{max-height:360px;min-width:245px;font-size:12px;line-height:1.35;color:#173e2c}.compact-job-popup .job-popup-heading{display:block;background:#e4f3e9;padding:8px;border-radius:6px;font-size:14px}.compact-job-popup .job-popup-card{border:1px solid #d4e5da;border-radius:7px;padding:7px;margin-top:7px}.compact-job-popup .job-popup-head{display:flex;justify-content:space-between;gap:6px;align-items:center;margin:0 0 5px}.job-popup-priority{background:#edf3ef;border-radius:4px;padding:2px 5px}.compact-job-popup .job-popup-line{display:grid;grid-template-columns:90px minmax(0,1fr);gap:6px;margin:3px 0}.job-popup-label{color:#567264}.job-popup-value{font-weight:500;overflow-wrap:anywhere}</style></head>
 <body>
 <header><div class="wrap hero"><div><div class="brand">OSP BKK</div><h1>OSP Subcauses for Improvement</h1><p>วิเคราะห์งานตาม SUBCAUSE2 และ SUBSYSTEM</p></div><label class="upload">＋ อัปโหลด Excel <input id="upload" type="file" accept=".xlsx,.xls,.xlsm" multiple aria-label="อัปโหลด Excel"></label></div></header>
 <style>
@@ -266,9 +288,9 @@ main,section,.panel,.dwdm-panel,.repair-layout>div,.split>section,.dwdm-charts>s
       <p id="repair-message" class="hint" role="status"></p>
     </div>
     <div>
-      <h3>จำนวนงานรายช่อง</h3><div class="panel-controls"><label class="mode">แนวจัดระเบียบสาย <select id="repair-road-cell"><option value="all">ทั้งหมด</option><option value="yes">อยู่ในระยะ 500 ม. จากแนวจัดระเบียบสาย</option><option value="no">อยู่นอกระยะ 500 ม. (จากเส้นที่โหลด)</option></select></label></div><p class="hint" id="repair-road-cell-info" role="status"></p>
+      <h3>จำนวนงานรายช่อง</h3><p class="hint" id="repair-shared-size" aria-live="polite"></p><div class="panel-controls"><label class="mode">แนวจัดระเบียบสาย <select id="repair-road-cell"><option value="all">ทั้งหมด</option><option value="yes">แนวจัดระเบียบสาย</option><option value="no">นอกแนวจัดระเบียบสาย</option></select></label></div><p class="hint" id="repair-road-cell-info" role="status"></p>
       <div class="matrix-wrap"><table class="repair-table">
-        <thead><tr><th scope="col">Lat, Long จุดกึ่งกลาง</th><th scope="col">งาน</th><th scope="col">งาน/ตร.ม.</th></tr></thead>
+        <thead><tr><th scope="col">Lat, Long จุดกึ่งกลาง</th><th scope="col">งาน</th><th scope="col" title="จำนวนพิกัดไม่ซ้ำ ไม่ใช่จำนวนเหตุการณ์ที่ยืนยันแล้ว">Fault (ครั้ง)</th></tr></thead>
         <tbody id="repair-table"></tbody>
       </table></div>
       <div class="repair-actions">
@@ -893,6 +915,7 @@ function createRepairMapView(prefix = '', autoFit = false) {
     table.replaceChildren();
     const start = repairPage * repairPageSize;
     const area = Number(mapElement('repair-size').value) ** 2;
+    if(!prefix){const side=Math.sqrt(area);mapElement('repair-shared-size').textContent='พื้นที่ต่อช่อง: '+fmt(side)+' × '+fmt(side)+' เมตร ('+fmt(area)+' ตร.ม.) · ใช้ค่าเดียวกับแผนที่';}
     const mode=prefix?'all':mapElement('repair-road-cell').value;
     const hits=mode==='all'?null:roadCells(Math.sqrt(area));
     const visible=mode==='all'?repairCells:!cellRoadFeatures.length?[]:repairCells.filter(c=>hits.has(c.x+','+c.y)===(mode==='yes'));
@@ -909,7 +932,9 @@ function createRepairMapView(prefix = '', autoFit = false) {
       };
       const location = el('td');
       location.append(button);
-      row.append(location,el('td','',fmt(cell.count)),el('td','',String(Number((cell.count / area).toPrecision(5)))));
+      row.append(location,el('td','',fmt(cell.count)));
+      if(!prefix)row.append(el('td','',fmt(cell.coordinates.size)));
+      if(prefix)row.append(el('td','',String(Number((cell.count / area).toPrecision(5)))));
       table.append(row);
     }
     const pages = Math.ceil(visible.length / repairPageSize);
@@ -931,6 +956,7 @@ function createRepairMapView(prefix = '', autoFit = false) {
     repairPopup?.remove();
     repairMap.getSource('osp-jobs').setData(repairData.points);
     repairMap.getSource('osp-grid').setData(repairData.grid);
+    if(!prefix && repairMap.getLayer('osp-jobs')) { repairMap.moveLayer('osp-jobs'); if(repairMap.getLayer('osp-job-count')) repairMap.moveLayer('osp-job-count'); }
   }
 
   async function initializeRepairMap() {
@@ -964,7 +990,7 @@ function createRepairMapView(prefix = '', autoFit = false) {
           paint:{'fill-color':['interpolate',['linear'],['get','count'],1,'#68b1ea',5,'#2681c7',20,'#183b87'],
             'fill-opacity':0.24,'fill-outline-color':'#2c70a9'}});
         repairMap.addLayer({id:'osp-jobs',type:'circle',source:'osp-jobs',
-          paint:{'circle-radius':['interpolate',['linear'],['zoom'],8,2,15,5,20,7],
+          paint:{'circle-radius':prefix?['interpolate',['linear'],['zoom'],8,2,15,5,20,7]:['interpolate',['linear'],['zoom'],0,3,10,4,15,8,20,11],
             'circle-color':['match',['get','year'],2025,'#1d5ad5',2026,'#087d69','#6942a7'],
             'circle-opacity':0.84,'circle-stroke-width':0.7,'circle-stroke-color':'#fff'}});
 
@@ -1076,12 +1102,28 @@ function createRepairMapView(prefix = '', autoFit = false) {
           selectRoad.addEventListener('change',chooseRoad);focusRoad.addEventListener('click',chooseRoad);
 
         }
+        if(!prefix){
+          const hover=new maplibregl.Popup({closeButton:false,closeOnClick:false,maxWidth:'250px',offset:12});
+          repairMap.on('mousemove',event=>{
+            const point=repairMap.queryRenderedFeatures(event.point,{layers:['osp-jobs']})[0];
+            const cell=repairMap.queryRenderedFeatures(event.point,{layers:['osp-grid']})[0];
+            if(!point&&!cell){hover.remove();return;}
+            const box=el('div','repair-popup');
+            if(point)box.append(el('strong','',fmt(point.properties.jobCount)+' Job ณ พิกัดนี้'));
+            if(cell)box.append(el('div','',fmt(cell.properties.count)+' งาน · Fault '+fmt(cell.properties.fault)+' ครั้ง (พิกัดไม่ซ้ำ)'));
+            hover.setLngLat(event.lngLat).setDOMContent(box).addTo(repairMap);
+          });
+          repairMap.getCanvas().addEventListener('mouseleave',()=>hover.remove());
+          repairMap.on('click',()=>hover.remove());
+        }
         repairMap.on('mouseenter','osp-jobs',()=>{repairMap.getCanvas().style.cursor='pointer';});
         repairMap.on('mouseleave','osp-jobs',()=>{repairMap.getCanvas().style.cursor='';});
         repairMap.on('click','osp-jobs',event=>{
           const {geometry,properties} = event.features[0];
+          let display;
+          if(prefix){
           const jobs = repairData.byCoordinate.get(geometry.coordinates.join(',')) || [properties];
-          const display = el('div','repair-popup');
+          display = el('div','repair-popup');
           display.append(el('strong','',fmt(jobs.length)+' งาน ณ พิกัดนี้'));
           for (const job of jobs) {
             const detail = el('div');
@@ -1104,6 +1146,27 @@ function createRepairMapView(prefix = '', autoFit = false) {
               el('div','','Cable Type '+(job.cableType || missing))
             );
             display.append(detail);
+          }
+          } else {
+          const key = properties.coordinateKey || geometry.coordinates.join(',');
+          const jobs = repairData.byCoordinate.get(key) || [];
+          display = el('div','repair-popup compact-job-popup');
+          const safe = value => value == null || String(value).trim()==='' ? '—' : String(value);
+          display.append(el('strong','job-popup-heading',fmt(jobs.length)+' Job ณ พิกัดนี้'));
+          for (const [index,job] of jobs.entries()) {
+            const detail = el('div','job-popup-card');
+            const head = el('div','job-popup-head');
+            head.append(el('strong','',safe(job.id)),el('span','job-popup-priority',safe(job.priority)));
+            detail.append(head);
+            const fields = [['SITE_CODE',job.site],['Main Group',job.mainGroup],['SUBCAUSE2',job.cause],['ปี / เดือน / วันที่',[job.year,months[job.month-1],job.createdDate].filter(Boolean).join(' · ')],['Temp / Per.',job.tempPer],['Solution',job.solution],['Cable Type',job.cableType]];
+            for (const [label,value] of fields) {
+              const line=el('div','job-popup-line');
+              line.append(el('span','job-popup-label',label),el('span','job-popup-value',safe(value)));
+              detail.append(line);
+            }
+            display.append(detail);
+          }
+          if (!jobs.length) display.append(el('div','','ไม่พบรายละเอียด Job ณ พิกัดนี้'));
           }
           repairPopup?.remove();
           repairPopup = new maplibregl.Popup({maxWidth:'320px'})
@@ -1169,23 +1232,24 @@ function createRepairMapView(prefix = '', autoFit = false) {
       byCoordinate.get(coordinateKey).push(properties);
       const [x,y] = repairGridPosition(lng,lat,size);
       const key = x+','+y;
-      if (!cells.has(key)) cells.set(key,{x,y,count:0});
+      if (!cells.has(key)) cells.set(key,{x,y,count:0,coordinates:new Set()});
       cells.get(key).count++;
+      cells.get(key).coordinates.add(coordinateKey);
       west = Math.min(west,lng); east = Math.max(east,lng);
       south = Math.min(south,lat); north = Math.max(north,lat);
     }
     repairBounds = points.length ? [west,south,east,north] : null;
     roadCellIndex=null;
-    repairCells = [...cells.values()].sort((a,b)=>b.count-a.count || a.x-b.x || a.y-b.y);
+    repairCells = [...cells.values()].sort((a,b)=>(prefix?0:b.coordinates.size-a.coordinates.size) || b.count-a.count || a.x-b.x || a.y-b.y);
     const polygons = repairCells.map(cell=>{
       const lower = repairGridLngLat(cell.x,cell.y,size);
       const upper = repairGridLngLat(cell.x+1,cell.y+1,size);
       cell.bounds = [lower,upper];
       const ring = [lower,[upper[0],lower[1]],upper,[lower[0],upper[1]],lower];
-      return {type:'Feature',geometry:{type:'Polygon',coordinates:[ring]},properties:{count:cell.count}};
+      return {type:'Feature',geometry:{type:'Polygon',coordinates:[ring]},properties:{count:cell.count,fault:cell.coordinates.size}};
     });
     repairData = {
-      points:{type:'FeatureCollection',features:points},
+      points:{type:'FeatureCollection',features:prefix?points:[...byCoordinate].map(([key,jobs])=>({type:'Feature',geometry:{type:'Point',coordinates:key.split(',').map(Number)},properties:{year:Number(jobs[0].year),jobCount:jobs.length,coordinateKey:key}}))},
       grid:{type:'FeatureCollection',features:polygons},
       byCoordinate
     };
@@ -1262,8 +1326,8 @@ function rebuild() {
       if (isRepairCoordinate(job[6], job[7])) repairCoordinatesById.set(id, job);
     }
   }
-  rows = Array.from(unique, ([id,[year,month,cause,system,zone,site,lat,lng,createdDate,tempPer,solution,cableType,company,assignTo]])=>
-    [+year,+month,cause || missing,system || missing,zone || missing,(site || '').toUpperCase(),id,lat,lng,createdDate,tempPer || missing,solution || missing,cableType || missing,getMainGroup(cause || missing),company || missing,assignTo || missing]);
+  rows = Array.from(unique, ([id,[year,month,cause,system,zone,site,lat,lng,createdDate,tempPer,solution,cableType,company,assignTo,analysis]])=>
+    [+year,+month,cause || missing,system || missing,zone || missing,(site || '').toUpperCase(),id,lat,lng,createdDate,tempPer || missing,solution || missing,cableType || missing,getMainGroup(cause || missing),company || missing,assignTo || missing,{priority:analysis?.[0] || missing}]);
   rows = rows.filter(([, , , system])=>allowedSubsystems.has(system));
   const selected = byId('year').value;
   byId('year').length = 1;
