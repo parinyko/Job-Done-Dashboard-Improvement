@@ -764,7 +764,7 @@ main.wrap :is(.panel,.dwdm-panel,.tp-panel) { box-sizing: border-box; min-width:
   <button type="button" id="tp-cut-blocked" aria-pressed="false">ตัดงานที่ไม่สามารถทำงานได้ทันที</button>
   <span id="tp-cut-count" class="tp-hint" role="status"></span>
 </div>
-<div class="tp-legend"><span><i aria-hidden="true" style="display:inline-block;width:0.75em;height:0.75em;border-radius:2px;background:#80b7e9"></i> Assign to Accept</span><span><i aria-hidden="true" style="display:inline-block;width:0.75em;height:0.75em;border-radius:2px;background:#bfabea"></i> Accept to Depart</span><span><i aria-hidden="true" style="display:inline-block;width:0.75em;height:0.75em;border-radius:2px;background:#f5c16a"></i> Depart to Onsite</span><span><i aria-hidden="true" style="display:inline-block;width:0.75em;height:0.75em;border-radius:2px;background:#77c39a"></i> Onsite to Done</span></div><label>เรียงเวลาเฉลี่ยรวม <select id="tp-bar-sort"><option value="timeDesc">มาก → น้อย</option><option value="timeAsc">น้อย → มาก</option><option value="table">ตามตารางด้านบน</option></select></label><p class="tp-hint">คลิกชื่อทีม / บริษัทเพื่อกรองทั้งหน้า · คลิกซ้ำเพื่อยกเลิก<br>เฉลี่ยจากงานที่มีเวลาครบทั้ง 4 ขั้นตอน · ปุ่มตัดงานมีผลกับข้อมูลทั้งหน้า</p><div class="tp-threshold-legend"><i aria-hidden="true"></i> เกณฑ์เวลารวม 170 นาที</div><div id="tp-bars"></div></details><details class="tp-panel"><summary>แนวโน้มรายเดือน · เวลาเฉลี่ย (นาที)</summary><p class="tp-hint">แสดงเฉพาะเดือนที่มีงานตามตัวกรองอื่น · คลิกเดือนที่มีงานเพื่อกรองส่วนอื่นของหน้า คลิกซ้ำเพื่อยกเลิก · เวลาเฉลี่ยคิดจากงานที่มีเวลาครบทั้ง 4 ขั้นตอน · ลูกศรเทียบกับเดือนก่อนหน้าในผลที่กรอง สีเขียวคือดีขึ้น สีแดงคือแย่ลง</p><div class="tp-scroll" id="tp-month"></div></details><details class="tp-panel"><summary>สาเหตุงานล่าช้า (สาเหตุ Over Due)</summary><div id="tp-causes"></div></details><details class="tp-panel"><summary>รายละเอียด Job เกินเกณฑ์</summary><div id="tp-detail" class="tp-scroll"></div><button id="tp-prev">ก่อนหน้า</button> <span id="tp-page"></span> <button id="tp-next">ถัดไป</button></details><p class="tp-hint">SLA คำนวณเฉพาะ Critical / Major · ค่าว่างและเวลาที่ไม่ถูกต้องจะแสดงเป็นข้อมูลไม่ครบ</p></div></div></main>
+<div class="tp-legend"><span><i aria-hidden="true" style="display:inline-block;width:0.75em;height:0.75em;border-radius:2px;background:#80b7e9"></i> Assign to Accept</span><span><i aria-hidden="true" style="display:inline-block;width:0.75em;height:0.75em;border-radius:2px;background:#bfabea"></i> Accept to Depart</span><span><i aria-hidden="true" style="display:inline-block;width:0.75em;height:0.75em;border-radius:2px;background:#f5c16a"></i> Depart to Onsite</span><span><i aria-hidden="true" style="display:inline-block;width:0.75em;height:0.75em;border-radius:2px;background:#77c39a"></i> Onsite to Done</span></div><label>เรียงเวลาเฉลี่ยรวม <select id="tp-bar-sort"><option value="timeDesc">มาก → น้อย</option><option value="timeAsc">น้อย → มาก</option><option value="table">ตามตารางด้านบน</option></select></label><p class="tp-hint">คลิกชื่อทีม / บริษัทเพื่อกรองทั้งหน้า · คลิกซ้ำเพื่อยกเลิก<br>เฉลี่ยจากงานที่มีเวลาครบทั้ง 4 ขั้นตอน · ปุ่มตัดงานมีผลกับข้อมูลทั้งหน้า</p><div class="tp-threshold-legend"><i aria-hidden="true"></i> เกณฑ์เวลารวม 170 นาที</div><div id="tp-bars"></div></details><details class="tp-panel"><summary>แนวโน้มรายเดือน · เวลาเฉลี่ย (นาที)</summary><p class="tp-hint">แสดงเฉพาะเดือนที่มีงานตามตัวกรองอื่น · คลิกเดือนที่มีงานเพื่อกรองส่วนอื่นของหน้า คลิกซ้ำเพื่อยกเลิก · เวลาเฉลี่ยคิดจากงานที่มีเวลาครบทั้ง 4 ขั้นตอน · งานเฉลี่ยต่อวันหารด้วยจำนวนวันปฏิทินของเดือน · สามเหลี่ยมแสดงทิศทางเทียบกับเดือนก่อนหน้าในผลที่กรอง สีเขียวคือดีขึ้น สีแดงคือแย่ลง</p><div class="tp-scroll" id="tp-month"></div></details><details class="tp-panel"><summary>สาเหตุงานล่าช้า (สาเหตุ Over Due)</summary><div id="tp-causes"></div></details><details class="tp-panel"><summary>รายละเอียด Job เกินเกณฑ์</summary><div id="tp-detail" class="tp-scroll"></div><button id="tp-prev">ก่อนหน้า</button> <span id="tp-page"></span> <button id="tp-next">ถัดไป</button></details><p class="tp-hint">SLA คำนวณเฉพาะ Critical / Major · ค่าว่างและเวลาที่ไม่ถูกต้องจะแสดงเป็นข้อมูลไม่ครบ</p></div></div></main>
 <style>#team-performance-page{max-width:none;width:calc(100% - 28px)}.tp-layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:14px;align-items:start}.tp-panel{background:white;border:1px solid #d4e6dc;border-radius:12px;padding:16px;margin-bottom:14px;min-width:0}.tp-filter{position:sticky;top:8px;max-height:90vh;overflow:auto}.tp-filter label{display:block;margin:8px 0;font-weight:600}.tp-filter select{display:block;width:100%;height:78px}.tp-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}.tp-kpi strong{display:block;font-size:23px;color:#205b39}.tp-scroll{overflow:auto;max-height:530px}.tp-scroll table{width:100%;border-collapse:collapse;white-space:nowrap}.tp-scroll th{position:sticky;top:0;background:#e1efe6;z-index:1}.tp-scroll td,.tp-scroll th{padding:9px;border-bottom:1px solid #e1eae4;text-align:left}.tp-bad{background:#fce4e2;color:#9c2424}.tp-good{background:#e1f3e5;color:#21623b}.tp-bar{display:flex;height:25px;margin:5px 0 12px;overflow:hidden;border-radius:5px}.tp-bar span{display:flex;align-items:center;justify-content:center;color:#172c25;font-size:12px;overflow:hidden}.tp-content{min-width:0}@media(max-width:900px){.tp-layout{display:block}.tp-filter{position:static;max-height:unset}#tp-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}</style><style>
 #team-performance-page{--tp-ink:#183b30;--tp-muted:#547064;color:var(--tp-ink);font-size:14px;max-width:1600px;margin:18px auto;padding:0 12px;box-sizing:border-box}#team-performance-page[hidden]{display:none!important}#team-performance-page *{box-sizing:border-box}.tp-hero{background:linear-gradient(115deg,#164e3b,#28795a);color:white;padding:24px 28px;border-radius:16px;margin-bottom:18px}.tp-hero h2{color:white;margin:8px 0;font-size:clamp(20px,2vw,30px)}.tp-hero p{margin:6px 0 15px;color:#e2f4e9}.tp-hero small{letter-spacing:2px;color:#c2e6d1}.tp-targets,.tp-legend{display:flex;flex-wrap:wrap;gap:8px}.tp-targets span{background:#ffffff20;border:1px solid #ffffff40;padding:7px 12px;border-radius:8px}.tp-layout{grid-template-columns:minmax(190px,240px) minmax(0,1fr);gap:18px}.tp-panel{padding:18px;border-radius:14px;box-shadow:0 3px 12px #174e3910;margin-bottom:16px}.tp-panel h3{margin:0 0 12px;font-size:17px;color:#174e39}.tp-hint,#tp-status,.tp-filter p{font-size:12px;color:var(--tp-muted)}#tp-status{background:#e4f2e9;padding:10px 14px;border-radius:8px;margin:0 0 12px}.tp-kpi{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.tp-kpi .tp-panel{border-top:4px solid #42946c;margin:0 0 12px;min-height:94px}.tp-kpi strong{font-size:clamp(16px,1.5vw,23px);line-height:1.5;overflow-wrap:anywhere}.tp-filter{top:12px;padding:14px;scrollbar-width:thin}.tp-filter label{font-size:13px}.tp-filter select{height:84px;border:1px solid #cbded2;border-radius:8px;padding:4px;background:#f9fcfa;color:#183b30}.tp-filter option{padding:5px}.tp-filter option:checked{background:#d0ead9 linear-gradient(#d0ead9,#d0ead9);color:#164e3b}#team-performance-page button,#team-performance-page select{max-width:100%;font:inherit}#team-performance-page button{cursor:pointer;border:1px solid #c5dfce;border-radius:8px;padding:7px 10px;color:#18583d;background:#f4faf6}#team-performance-page button:hover{background:#d9eee0}#team-performance-page button:disabled{opacity:.45;cursor:default}#tp-reset{width:100%;background:#206747!important;color:white!important}.tp-scroll{border:1px solid #e1eae4;border-radius:9px;margin-top:12px;scrollbar-width:thin}.tp-scroll th{background:#e5f2e9;color:#244b39;font-size:12px}.tp-scroll td{font-variant-numeric:tabular-nums}.tp-scroll tbody tr:nth-child(even){background:#f7faf8}.tp-scroll tbody tr:hover{outline:1px solid #a8cdb7;outline-offset:-1px}.tp-good{background:#e3f4e8!important}.tp-bad{background:#fde7e4!important}.tp-bar{height:28px;margin-bottom:15px}.tp-legend{font-size:12px;margin-bottom:15px;color:#547064}
 .tp-threshold-legend { display: flex; align-items: center; gap: 8px; margin: 8px 0; color: #991b1b; font-weight: 600; }
@@ -4383,34 +4383,42 @@ function performanceIssueCell(stages) {
   return badges ? `<td><div class="tp-issue-badges">${badges}</div></td>` : td('ผ่านทุกเกณฑ์');
 }
 
-function monthlyMetricCell(value, previous, isSla = false) {
+function monthlyMetricCell(value, previous, metric = 'time', label = '') {
+  const isSla = metric === 'sla';
+  const isDaily = metric === 'daily';
   if (value == null) return td('—');
-  const display = `${num(value)}${isSla ? '%' : ''}`;
+  const display = `${num(value)}${isSla ? '%' : isDaily ? ' งาน/วัน' : ''}`;
   const difference = previous == null ? null : Math.round((value - previous) * 10) / 10;
   let change = '<span class="tp-month-change tp-month-neutral" title="ไม่มีข้อมูลเดือนก่อนหน้า">—</span>';
   if (difference === 0) {
     change = '<span class="tp-month-change tp-month-neutral">→ คงที่</span>';
   } else if (difference != null) {
-    const better = isSla ? difference > 0 : difference < 0;
-    const arrow = difference > 0 ? '↑' : '↓';
-    const unit = isSla ? 'จุดเปอร์เซ็นต์' : 'นาที';
-    change = `<span class="tp-month-change ${better ? 'tp-month-better' : 'tp-month-worse'}">${arrow} ${better ? 'ดีขึ้น' : 'แย่ลง'} ${num(Math.abs(difference))} ${unit}</span>`;
+    const better = metric === 'time' ? difference < 0 : difference > 0;
+    const direction = difference > 0 ? '▲' : '▼';
+    const unit = isSla ? 'จุดเปอร์เซ็นต์' : isDaily ? 'งาน/วัน' : 'นาที';
+    change = `<span class="tp-month-change ${better ? 'tp-month-better' : 'tp-month-worse'}">${direction} ${better ? 'ดีขึ้น' : 'แย่ลง'} ${num(Math.abs(difference))} ${unit}</span>`;
   }
-  return `<td><span class="tp-month-value">${display}</span>${change}</td>`;
+  return `<td>${label}<span class="tp-month-value">${display}</span>${change}</td>`;
 }
 
 function renderMonthlyTrend() {
   const months = group(monthlyJobs, fields[monthFilter][1]).sort((a,b) => a.k.localeCompare(b.k));
   const monthNumber = key => Number(key.slice(0,4)) * 12 + Number(key.slice(5,7));
-  const headers = ['เดือน','Jobs','เวลาเฉลี่ยรวม (นาที)',...names.map(name => name+' (นาที)'),'SLA Before','SLA After'];
+  const jobsPerDay = month => {
+    const [year, number] = month.k.split('-').map(Number);
+    return month.n / new Date(Date.UTC(year, number, 0)).getUTCDate();
+  };
+  const headers = ['เดือน','Jobs / เฉลี่ยต่อวัน','เวลาเฉลี่ยรวม (นาที)',...names.map(name => name+' (นาที)'),'SLA Before','SLA After'];
   $('tp-month').innerHTML = table(headers, months.map((month,index) => {
     const candidate = months[index-1];
     const previous = candidate && monthNumber(month.k) - monthNumber(candidate.k) === 1 ? candidate : null;
     const monthButton = `<td><button type="button" data-tp-month="${esc(month.k)}" aria-pressed="${selected[monthFilter].has(month.k)}">${esc(monthLabel(month.k))}</button></td>`;
-    return '<tr>'+monthButton+td(num(month.n))
+    return '<tr>'+monthButton
+      +monthlyMetricCell(jobsPerDay(month), previous ? jobsPerDay(previous) : null, 'daily',
+        `<strong class="tp-month-value">${num(month.n)} งาน</strong>`)
       +monthlyMetricCell(month.total.avg,previous?.total.avg)
       +month.complete.map((stage,i) => monthlyMetricCell(stage.avg,previous?.complete[i].avg)).join('')
-      +monthlyMetricCell(month.b,previous?.b,true)+monthlyMetricCell(month.c,previous?.c,true)+'</tr>';
+      +monthlyMetricCell(month.b,previous?.b,'sla')+monthlyMetricCell(month.c,previous?.c,'sla')+'</tr>';
   }));
   for (const button of $('tp-month').querySelectorAll('[data-tp-month]')) {
     button.onclick = () => toggleFilter(monthFilter,button.dataset.tpMonth);
